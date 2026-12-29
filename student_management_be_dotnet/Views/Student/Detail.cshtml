@@ -1,0 +1,105 @@
+@model student_management_be_dotnet.Models.Student
+@{
+    ViewData["Title"] = "Chi tiết học viên";
+}
+
+<h1>Thông tin chi tiết học viên</h1>
+
+<div class="form-box">
+    <!-- Họ và tên -->
+    <div class="row">
+        <div class="form-group">
+            <label>Họ (Last name)</label>
+            <input type="text" value="@Model.LastName" readonly />
+        </div>
+
+        <div class="form-group">
+            <label>Tên (First name)</label>
+            <input type="text" value="@Model.FirstName" readonly />
+        </div>
+    </div>
+
+    <!-- Mã học viên -->
+    <div class="form-group">
+        <label>Mã học viên (Code)</label>
+        <input type="text" value="@Model.Code" readonly />
+    </div>
+
+    <!-- Ngày sinh + Giới tính -->
+    <div class="row">
+        <div class="form-group">
+            <label>Ngày sinh</label>
+            <input type="date"
+                   value="@(Model.DateOfBirth == default ? "" : Model.DateOfBirth.ToString("yyyy-MM-dd"))"
+                   readonly />
+        </div>
+
+        <div class="form-group">
+            <label>Giới tính</label>
+            <div class="gender">
+                <label>
+                    <input type="radio" name="gender" value="1"
+                           checked="@(Model.gender == "1" || Model.gender == "Nam")" disabled />
+                    Nam
+                </label>
+
+                <label>
+                    <input type="radio" name="gender" value="2"
+                           checked="@(Model.gender == "2" || Model.gender == "Nữ")" disabled />
+                    Nữ
+                </label>
+
+                <label>
+                    <input type="radio" name="gender" value="3"
+                           checked="@(Model.gender == "3" || Model.gender == "Khác")" disabled />
+                    Khác
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <!-- Số điện thoại -->
+    <div class="form-group">
+        <label>Số điện thoại</label>
+        <input type="text"
+               value="@(Model.PhoneNumber == 0 ? "" : Model.PhoneNumber.ToString())"
+               readonly />
+    </div>
+
+    <!-- Số căn cước công dân -->
+    <div class="form-group">
+        <label>Số căn cước công dân</label>
+        <input type="text" value="@Model.IdentificationNumber" readonly />
+    </div>
+
+    <!-- Email -->
+    <div class="form-group">
+        <label>Email</label>
+        <input type="email" value="@Model.Email" readonly />
+    </div>
+
+    <!-- Địa chỉ -->
+    <div class="form-group">
+        <label>Địa chỉ</label>
+        <textarea readonly>@Model.Address</textarea>
+    </div>
+
+    <!-- Lớp -->
+    <div class="form-group">
+        <label>Lớp</label>
+        <select disabled>
+            <option selected>@(Model.Class?.Name ?? "Chưa phân lớp")</option>
+        </select>
+    </div>
+
+    <!-- Nút điều hướng -->
+    <div class="buttons">
+        <a asp-controller="Student" asp-action="Index" class="buttons-cancel">
+            Quay lại
+        </a>
+
+        <a asp-controller="Student" asp-action="Edit" asp-route-id="@Model.Id" class="buttons-submit">
+            Chỉnh sửa
+        </a>
+    </div>
+</div>

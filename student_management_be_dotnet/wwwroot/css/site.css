@@ -16,90 +16,88 @@ html {
 body {
     background-color: #f4f6f9 !important;
     color: #2f3542;
-    min-height: 100vh !important; /* Xóa triệt để lỗi 200vh làm vỡ chân trang */
+    min-height: 100vh !important;
     display: flex;
     flex-direction: column;
     margin: 0 !important;
     padding: 0 !important;
 }
 
-/* ===== Xử lý menu con và khử dấu chấm tròn • ===== */
 ul, ol, li {
-    list-style: none !important; /* Khử sạch các dấu chấm tròn vỡ layout */
+    list-style: none !important;
     margin: 0;
     padding: 0;
 }
 
-.header {
+/* ===== Header màu tím chung cho toàn bộ website ===== */
+.site-header {
+    display: block !important;
     background-color: #484b65;
-    color: #ffffff;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08) !important;
     width: 100%;
+    height: 54px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
-.header-container {
-    width: 100%;
+.site-header-inner {
+    width: 92%;
     max-width: 1100px;
+    height: 100%;
     margin: 0 auto;
-    padding: 0 20px;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    height: 52px;
+    justify-content: flex-start;
+    gap: 28px;
 }
 
-.brand-logo {
-    font-size: 1rem;
+.site-brand {
+    font-size: 1.15rem;
     font-weight: 700;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.6px;
     color: #ffffff !important;
     text-decoration: none;
     white-space: nowrap;
 }
 
-.navbar {
-    display: flex !important;
-    flex-direction: row !important;
+.site-nav {
+    display: flex;
     align-items: center;
-    gap: 12px;
     height: 100%;
-    margin: 0;
-    padding: 0;
+    gap: 4px;
 }
 
-.navbar a {
+.site-nav a {
     display: inline-flex;
     align-items: center;
-    padding: 6px 14px;
-    color: #cfd2dc !important;
+    height: 100%;
+    padding: 0 18px;
+    color: #d7d9e4 !important;
     text-decoration: none;
-    font-size: 0.88rem;
-    border-radius: 4px;
-    transition: all 0.2s;
+    font-size: 0.92rem;
+    font-weight: 500;
     white-space: nowrap;
+    transition: background-color 0.2s, color 0.2s;
 }
 
-.navbar a:hover {
+.site-nav a:hover {
     color: #ffffff !important;
-    background-color: rgba(255, 255, 255, 0.08);
+    background-color: rgba(255, 255, 255, 0.1);
 }
 
-.navbar a.active {
+.site-nav a.active {
+    background-color: #5d6082;
     color: #ffffff !important;
-    background-color: #575a7b !important;
     font-weight: 600;
 }
 
 /* ===== Khung chứa chính & Card bảng ===== */
 .container {
     width: 92% !important;
-    max-width: 1100px !important; /* Khung vừa vặn, không quá to cũng không bị bóp nhỏ */
+    max-width: 1100px !important;
     margin: 20px auto !important;
     padding: 0 !important;
     flex: 1;
 }
 
-/* Card trắng chứa tiêu đề và bảng */
 .container > div,
 .content-box {
     width: 100% !important;
@@ -166,7 +164,7 @@ ul, ol, li {
     box-shadow: 0 0 0 2px rgba(86, 89, 119, 0.15);
 }
 
-/* ===== Bảng dữ liệu (Kéo đều 100%, không rớt dòng) ===== */
+/* ===== Bảng dữ liệu ===== */
 .table-container {
     background: #ffffff;
     border-radius: 8px;
@@ -199,7 +197,7 @@ ul, ol, li {
     padding: 10px 14px;
     font-size: 0.85rem;
     vertical-align: middle;
-    white-space: nowrap !important; /* Giữ sđt và xem chi tiết trên 1 dòng */
+    white-space: nowrap !important;
     color: #333d47;
 }
 
@@ -240,14 +238,14 @@ ul, ol, li {
     font-weight: 600;
 }
 
-.badge-nam { 
-    background-color: #e3effd; 
-    color: #1971c2; 
+.badge-nam {
+    background-color: #e3effd;
+    color: #1971c2;
 }
 
-.badge-nu { 
-    background-color: #fde8ef; 
-    color: #d6336c; 
+.badge-nu {
+    background-color: #fde8ef;
+    color: #d6336c;
 }
 
 /* Link Xem chi tiết */
@@ -297,81 +295,7 @@ ul, ol, li {
     font-size: 0.8rem;
     margin-top: auto;
 }
-/* 1. Phóng to chữ TÊN WEBSITE */
-.header-container > a:first-child,
-.header > div > a:first-child,
-.brand-logo,
-.site-logo {
-    font-size: 1.35rem !important;
-    font-weight: 800 !important;
-    letter-spacing: 0.8px !important;
-    color: #ffffff !important;
-    text-decoration: none !important;
-    white-space: nowrap !important;
-    margin: 0 !important;
-    padding: 0 !important;
-}
 
-/* 2. Thanh bao ngoài màu tím than (tự co dãn vừa khít chiều cao) */
-.header,
-.header-container {
-    height: auto !important;
-    min-height: 56px !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    padding: 0 24px !important;
-    overflow: hidden !important; /* Cắt phần bị lồi xuống mép dưới */
-}
-
-/* 3. Đưa toàn bộ danh sách tùy chọn (Trang chủ, Danh mục...) vào CHÍNH GIỮA */
-.header ul,
-.header-container ul,
-.navbar,
-.site-nav-list {
-    margin: 0 auto !important; /* Canh giữa hoàn toàn so với 2 mép */
-    padding: 0 !important;
-    display: flex !important;
-    flex-direction: row !important;
-    align-items: center !important;
-    justify-content: center !important;
-    list-style: none !important;
-    height: 100% !important;
-    gap: 4px !important;
-}
-
-.header li,
-.header-container li {
-    display: inline-flex !important;
-    align-items: center !important;
-    margin: 0 !important;
-    padding: 0 !important;
-}
-
-/* Canh các nút link nằm phẳng, vừa vặn bên trong thanh tím */
-.header ul a,
-.header-container ul a,
-.navbar a,
-.site-nav-link {
-    display: inline-flex !important;
-    align-items: center !important;
-    padding: 10px 18px !important;
-    font-size: 0.92rem !important;
-    font-weight: 500 !important;
-    color: #e2e4ec !important;
-    text-decoration: none !important;
-    white-space: nowrap !important;
-}
-
-.header ul a:hover,
-.navbar a:hover {
-    color: #ffffff !important;
-    background-color: rgba(255, 255, 255, 0.08) !important;
-}
-
-.header ul a.active,
-.navbar a.active {
-    background-color: #575a7b !important;
-    color: #ffffff !important;
-    font-weight: 600 !important;
+.footer p {
+    margin: 0;
 }

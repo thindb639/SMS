@@ -1,186 +1,119 @@
 @using student_management_be_dotnet.ViewModels.Student
 @model StudentCreateViewModel
-<ul>
-    <li>
-        <link rel="stylesheet" href="create.css">
-        
-        <body>
-            <header>
-                <h1>TÊN WEBSITE</h1>
-            </header>
-            <nav class="navbar">
+@{
+    ViewData["Title"] = "Thêm học viên mới";
+}
 
-                <a href="#">Trang chủ</a>
-                <a href="#">Danh mục</a>
-                <a href="#">Blog</a>
-                <a href="#" class="active">Học viên</a>
-                <a href="#">Liên hệ</a>
+<h1>Thêm học viên mới</h1>
 
-            </nav>
-        </header>
+<div class="form-box">
+    <form asp-action="Create" method="post">
+        <!-- Họ và tên -->
+        <div class="row">
+            <div class="form-group">
+                <label>Họ (Last name)</label>
+                <input asp-for="LastName" type="text" placeholder="Nguyễn" />
+                <span asp-validation-for="LastName" class="text-danger"></span>
+            </div>
 
-
-        <main class="container">
-
-            <h1>Thêm học viên mới</h1>
-
-            <div class="form-box">
-
-                <form asp-action="Create" method="post">
-
-                    <!-- Họ và tên -->
-                    <div class="row">
-
-                        <div class="form-group">
-                            <label> Họ (Last name)</label>
-                            <input asp-for="LastName" type="text" placeholder="Nguyễn">
-                            <span asp-validation-for="LastName" class="text-danger"></span>
-                        </div>
-
-                        <div class="form-group">
-                            <label>Tên (First name)</label>
-                            <input asp-for="FirstName" type="text" placeholder="Văn A">
-                            <span asp-validation-for="FirstName" class="text-danger"></span>
-                        </div>
-
-                    </div>
-
-
-                    <!-- Mã học viên -->
-                    <div class="form-group">
-
-                        <label>Mã học viên (Code)</label>
-                        <input asp-for="Code" type="text" placeholder="HV001">
-                        <span asp-validation-for="Code" class="text-danger"></span>
-                
-                    </div>
-
-
-                    <!-- Ngày sinh + giới tính //chặn người dùng gõ bằng tay: onkeydown, onclick -->
-                    <div class="row">
-
-                        <div class="form-group">
-                            <label>Ngày sinh</label>
-
-                            <input asp-for="DateOfBirth" type="date" asp-format="{0:yyyy-MM-dd}"
-                                   onkeydown="return false;" onclick="this.showPicker()" />
-                   
-
-                        </div>
-
-
-                        <div class="form-group">
-
-                            <label>Giới tính</label>
-
-                            <div class="gender">
-
-                                <label>
-                                    <input asp-for="gender" type="radio" value="1">
-                                    Nam
-                                </label>
-
-                                <label>
-                                    <input asp-for="gender" type="radio" value="2">
-                                    Nữ
-                                </label>
-
-                                <label>
-                                    <input asp-for="gender" type="radio" value="3">
-                                    Khác
-                                </label>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-
-                    <!-- Số điện thoại -->
-                    <div class="form-group">
-
-                        <label>Số điện thoại</label>
-
-                        <input asp-for="PhoneNumber" type="text" placeholder="0901 234 567">
-
-                    </div>
-
-                    <!-- Số căn cước công dân -->
-                    <div class="form-group">
-
-                        <label>Số căn cước công dân</label>
-
-                        <input asp-for="IdentificationNumber" type="text" placeholder="0901 234 567">
-                    <span asp-validation-for="IdentificationNumber" class="text-danger"></span>
-
-
-                    </div>
-
-
-                    <!-- Email -->
-                    <div class="form-group">
-
-                        <label>Email</label>
-
-                        <input asp-for="Email" type="email" placeholder="student@example.com">
-                    <span asp-validation-for="Email" class="text-danger"></span>
-
-
-                    </div>
-
-
-                    <!-- Địa chỉ -->
-                    <div class="form-group">
-
-                        <label>Địa chỉ</label>
-
-                        <textarea asp-for="Address"
-                                  placeholder="Số nhà, đường, phường/xã, quận/huyện..."></textarea>
-
-                    </div>
-
-
-                    <!-- Lớp -->
-                    <div class="form-group">
-
-                        <label>Lớp</label>
-
-                        <select asp-for="ClassId">
-
-                            <option>-- Chọn lớp --</option>
-                            <option value="1">Tin 1</option>
-                            <option value="2">Tin 2</option>
-                            <<option value="3">Tin 3</option>
-
-                            </select>
-
-                        </div>
-
-
-                        <!-- Button -->
-                        <div class="buttons">
-
-                            <button type="button" class="buttons-cancel">
-                                Hủy
-                            </button>
-
-                            <button type="submit" class="buttons-submit">
-                                Thêm học viên
-                            </button>
-                        </div>
-                    </form>
-
-                </div>
-
-            </main>
+            <div class="form-group">
+                <label>Tên (First name)</label>
+                <input asp-for="FirstName" type="text" placeholder="Văn A" />
+                <span asp-validation-for="FirstName" class="text-danger"></span>
+            </div>
         </div>
-        <footer>
-            © 2026 Tên Website. All rights reserved.
-        </footer>
-        <script src="script.js"></script>
 
-    
-    </body>
-</li>
-</ul>
+        <!-- Mã học viên -->
+        <div class="form-group">
+            <label>Mã học viên (Code)</label>
+            <input asp-for="Code" type="text" placeholder="HV001" />
+            <span asp-validation-for="Code" class="text-danger"></span>
+        </div>
+
+        <!-- Ngày sinh + Giới tính -->
+        <div class="row">
+            <div class="form-group">
+                <label>Ngày sinh</label>
+                <input asp-for="DateOfBirth" type="date" asp-format="{0:yyyy-MM-dd}"
+                       onkeydown="return false;" onclick="this.showPicker()" />
+                <span asp-validation-for="DateOfBirth" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label>Giới tính</label>
+                <div class="gender">
+                    <label>
+                        <input asp-for="gender" type="radio" value="1" />
+                        Nam
+                    </label>
+
+                    <label>
+                        <input asp-for="gender" type="radio" value="2" />
+                        Nữ
+                    </label>
+
+                    <label>
+                        <input asp-for="gender" type="radio" value="3" />
+                        Khác
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Số điện thoại -->
+        <div class="form-group">
+            <label>Số điện thoại</label>
+            <input asp-for="PhoneNumber" type="text" placeholder="0901234567" />
+            <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+        </div>
+
+        <!-- Số căn cước công dân -->
+        <div class="form-group">
+            <label>Số căn cước công dân</label>
+            <input asp-for="IdentificationNumber" type="text" placeholder="012345678901" />
+            <span asp-validation-for="IdentificationNumber" class="text-danger"></span>
+        </div>
+
+        <!-- Email -->
+        <div class="form-group">
+            <label>Email</label>
+            <input asp-for="Email" type="email" placeholder="student@example.com" />
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+
+        <!-- Địa chỉ -->
+        <div class="form-group">
+            <label>Địa chỉ</label>
+            <textarea asp-for="Address"
+                      placeholder="Số nhà, đường, phường/xã, quận/huyện..."></textarea>
+            <span asp-validation-for="Address" class="text-danger"></span>
+        </div>
+
+        <!-- Lớp -->
+        <div class="form-group">
+            <label>Lớp</label>
+            <select asp-for="ClassId">
+                <option value="">-- Chọn lớp --</option>
+                <option value="1">Tin 1</option>
+                <option value="2">Tin 2</option>
+                <option value="3">Tin 3</option>
+            </select>
+            <span asp-validation-for="ClassId" class="text-danger"></span>
+        </div>
+
+        <!-- Button -->
+        <div class="buttons">
+            <a asp-controller="Student" asp-action="Index" class="buttons-cancel">
+                Hủy
+            </a>
+
+            <button type="submit" class="buttons-submit">
+                Thêm học viên
+            </button>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
