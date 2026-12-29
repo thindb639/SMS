@@ -29,13 +29,13 @@ public class Student
     [EmailAddress]
     public string Email { get; set; } = string.Empty;
 
-    [Required]
+   
     [MaxLength(255)]
     public string? IdentificationNumber { get; set; }
 
-    public long ClassId { get; set; }
+    public long? ClassId { get; set; }
 
-    public DateOnly DateOfBirth { get; set; }
+    public DateOnly DateOfBirth { get; set; } // date-time only date timestamp 2001-11-11 20:00:00
 
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
@@ -56,6 +56,6 @@ public class Student
 
     public string GetBirthDay()
     {
-;        return this.DateOfBirth.ToString("dd/MM/yyyy") ?? string. Empty;
+;        return this.DateOfBirth.ToString("dd/MM/yyyy") ?? string.Empty;
     }
 }

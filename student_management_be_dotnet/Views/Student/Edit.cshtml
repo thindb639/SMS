@@ -1,0 +1,118 @@
+@using student_management_be_dotnet.ViewModels.Student
+@model StudentEditViewModel
+@{
+    ViewData["Title"] = "Chỉnh sửa học viên";
+}
+
+<h1>Chỉnh sửa thông tin học viên</h1>
+
+<div class="form-box">
+    <form asp-controller="Student" asp-action="Edit" asp-route-id="@Model.Id" method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+        <!-- Họ và tên -->
+        <div class="row">
+            <div class="form-group">
+                <label>Họ (Last name)</label>
+                <input asp-for="LastName" type="text" placeholder="Nguyễn" />
+                <span asp-validation-for="LastName" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label>Tên (First name)</label>
+                <input asp-for="FirstName" type="text" placeholder="Văn A" />
+                <span asp-validation-for="FirstName" class="text-danger"></span>
+            </div>
+        </div>
+
+        <!-- Mã học viên -->
+        <div class="form-group">
+            <label>Mã học viên (Code)</label>
+            <input asp-for="Code" type="text" placeholder="HV001" />
+            <span asp-validation-for="Code" class="text-danger"></span>
+        </div>
+
+        <!-- Ngày sinh + Giới tính -->
+        <div class="row">
+            <div class="form-group">
+                <label>Ngày sinh</label>
+                <input asp-for="DateOfBirth" type="date" asp-format="{0:yyyy-MM-dd}"
+                       onkeydown="return false;" onclick="this.showPicker()" />
+                <span asp-validation-for="DateOfBirth" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label>Giới tính</label>
+                <div class="gender">
+                    <label>
+                        <input asp-for="gender" type="radio" value="1" />
+                        Nam
+                    </label>
+
+                    <label>
+                        <input asp-for="gender" type="radio" value="2" />
+                        Nữ
+                    </label>
+
+                    <label>
+                        <input asp-for="gender" type="radio" value="3" />
+                        Khác
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Số điện thoại -->
+        <div class="form-group">
+            <label>Số điện thoại</label>
+            <input asp-for="PhoneNumber" type="text" placeholder="0901 234 567" />
+            <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+        </div>
+
+        <!-- Số căn cước công dân -->
+        <div class="form-group">
+            <label>Số căn cước công dân</label>
+            <input asp-for="IdentificationNumber" type="text" placeholder="012345678901" />
+            <span asp-validation-for="IdentificationNumber" class="text-danger"></span>
+        </div>
+
+        <!-- Email -->
+        <div class="form-group">
+            <label>Email</label>
+            <input asp-for="Email" type="email" placeholder="student@example.com" />
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+
+        <!-- Địa chỉ -->
+        <div class="form-group">
+            <label>Địa chỉ</label>
+            <textarea asp-for="Address"
+                      placeholder="Số nhà, đường, phường/xã, quận/huyện..."></textarea>
+            <span asp-validation-for="Address" class="text-danger"></span>
+        </div>
+
+        <!-- Lớp -->
+        <div class="form-group">
+            <label>Lớp</label>
+            <select asp-for="ClassId" asp-items="Model.ClassOptions">
+                <option value="">-- Chọn lớp --</option>
+            </select>
+            <span asp-validation-for="ClassId" class="text-danger"></span>
+        </div>
+
+        <!-- Nút bấm -->
+        <div class="buttons">
+            <a asp-controller="Student" asp-action="Index" class="buttons-cancel">
+                Hủy
+            </a>
+
+            <button type="submit" class="buttons-submit">
+                Lưu thay đổi
+            </button>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
